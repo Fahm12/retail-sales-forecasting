@@ -57,3 +57,17 @@ def test_direct_forecaster_shapes_and_non_negativity():
 def test_unknown_kind_is_rejected():
     with pytest.raises(ValueError):
         DirectForecaster(kind="magic")
+
+
+def test_baselines_work_past_the_end_of_the_data():
+    """The app forecasts after the last export day; baselines must not raise."""
+    v = series([float(i) for i in range(20)])
+    out = seasonal_naive(v, 20, 14)
+    assert out.shape == (14, 1)
+    # day 20 (first future day) borrows day 13, day 26 borrows day 19
+    assert out[0, 0] == 13.0
+    assert out[6, 0] == 19.0
+    assert out[7, 0] == 13.0  # one week past the end: same weekday, a week earlier
+    mean_out = seasonal_mean(v, 20, 14)
+    assert mean_out.shape == (14, 1)
+    assert np.isfinite(mean_out).all()

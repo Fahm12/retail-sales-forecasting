@@ -36,9 +36,21 @@ def moving_average(values: np.ndarray, t_end: int, horizon: int, window: int = 7
     return np.repeat(m[None, :], horizon, axis=0)
 
 
+def _season_index(index: int, origin: int, period: int) -> int:
+    """Map a day index onto the history by stepping back whole seasons.
+
+    ``origin`` is the first day the forecast must not read (usually the end of
+    the training data). A target at or past it falls back to the same weekday
+    one or more weeks earlier, so forecasting past the last export day works.
+    """
+    while index >= origin:
+        index -= period
+    return index
+
+
 def seasonal_naive(values: np.ndarray, t_end: int, horizon: int, period: int = 7) -> np.ndarray:
     """Use the value from one season (a week) earlier, per horizon step."""
-    idx = [t_end - period + h for h in range(horizon)]
+    idx = [max(_season_index(t_end - period + h, t_end, period), 0) for h in range(horizon)]
     return np.vstack([values[:, i] for i in idx])
 
 
@@ -48,10 +60,13 @@ def seasonal_mean(values: np.ndarray, t_end: int, horizon: int,
     out = []
     for h in range(horizon):
         # Same weekday, one to ``weeks`` weeks before the target day.
-        idx = [t_end - period * w + h for w in range(1, weeks + 1)]
-        idx = [i for i in idx if 0 <= i < t_end]
+        idx = []
+        for w in range(1, weeks + 1):
+            i = _season_index(t_end - period * w + h, t_end, period)
+            if i >= 0:
+                idx.append(i)
         if not idx:
-            idx = [max(0, t_end - 1)]
+            idx = [max(0, min(t_end, values.shape[1]) - 1)]
         out.append(values[:, idx].mean(axis=1))
     return np.vstack(out)
 

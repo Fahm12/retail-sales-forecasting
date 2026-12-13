@@ -86,11 +86,11 @@ with tab1:
     rows = []
     for sku in chosen:
         hist = pd.Series(panel.values[panel.skus.index(sku), -35:], index=panel.dates[-35:])
-        chart = pd.DataFrame({
-            "history": hist.reindex(pd.concat([hist.index.to_series(), pd.Series(future)]).values),
-            "forecast": pd.Series(fc.loc[sku].values, index=future),
-            "seasonal naive": pd.Series(baseline.loc[sku].values, index=future),
-        })
+        index = hist.index.append(pd.DatetimeIndex(future))
+        chart = pd.DataFrame(index=index)
+        chart["history"] = hist          # ends at the last export day
+        chart["forecast"] = pd.Series(fc.loc[sku].values, index=future)
+        chart["seasonal naive"] = pd.Series(baseline.loc[sku].values, index=future)
         st.markdown(f"**{sku}** · {english_category(items.loc[sku, 'category'])} · unit: {items.loc[sku, 'unit']}")
         st.line_chart(chart, height=220)
         rows.append({

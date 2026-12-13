@@ -18,16 +18,16 @@ customer names, supplier names, invoice numbers, prices or revenue are in this r
 | | pooled WAPE | pooled MASE | MAE (units) |
 |---|---|---|---|
 | `ensemble_direct` (shipped) | **0.718** | **0.713** | 2.99 |
-| `seasonal_naive` (best baseline) | 0.889 | 0.886 | 3.70 |
-| improvement | **19.3% lower** | 19.5% lower | 19.3% lower |
+| `ma7` (best baseline) | 0.906 | 0.888 | 3.77 |
+| improvement | **20.8% lower** | 19.7% lower | 20.8% lower |
 
 On the untouched holdout window (2026-11-29 → 2026-12-12) the shipped model scores
-**WAPE 0.746** against **0.902** for seasonal naive: **17.3% lower error**.
+**WAPE 0.746** against **0.890** for the best baseline: **16.1% lower error**.
 
 WAPE 0.718 means the model's absolute error is 71.8% of the units actually sold, summed
 over 60 SKUs and 14 days. That is not a tight forecast, and it should not be read as one:
 daily demand for a SKU that sells on 60% of days is mostly noise. It is, however, a
-consistent 17-19% better than every baseline on every window, which is what the project
+consistent 16-21% better than every baseline on every window, which is what the project
 set out to test.
 
 ## Why this project
@@ -99,30 +99,35 @@ private data.
 
 | fold | test window | `ensemble_direct` | `gbm_direct` | `ridge_direct` | `seasonal_naive` | `ma7` | `seasonal_mean4w` | `naive_last` |
 |---|---|---|---|---|---|---|---|---|
-| fold1 | 2026-11-15..2026-11-28 | 0.687 | 0.745 | 0.715 | 0.875 | 0.924 | 0.932 | 1.488 |
-| fold2 | 2026-11-29..2026-12-12 | 0.746 | 0.719 | 0.791 | 0.902 | 0.890 | 0.884 | 1.168 |
+| fold1 | 2026-11-15..2026-11-28 | 0.687 | 0.745 | 0.715 | 0.965 | 0.924 | 0.928 | 1.488 |
+| fold2 | 2026-11-29..2026-12-12 | 0.746 | 0.719 | 0.791 | 0.938 | 0.890 | 0.887 | 1.168 |
 
 | model | pooled WAPE | pooled MASE | MAE (units) | RMSE | bias |
 |---|---|---|---|---|---|
 | `ensemble_direct` **(shipped)** | 0.718 | 0.713 | 2.99 | 5.43 | -0.26 |
 | `gbm_direct` | 0.731 | 0.718 | 3.04 | 5.59 | -0.18 |
 | `ridge_direct` | 0.755 | 0.744 | 3.14 | 5.70 | -0.29 |
-| `seasonal_naive` | 0.889 | 0.886 | 3.70 | 6.64 | +0.03 |
 | `ma7` | 0.906 | 0.888 | 3.77 | 6.21 | +0.05 |
-| `seasonal_mean4w` | 0.907 | 0.862 | 3.78 | 6.46 | +0.14 |
+| `seasonal_mean4w` | 0.906 | 0.866 | 3.77 | 6.43 | +0.13 |
+| `seasonal_naive` | 0.951 | 0.953 | 3.96 | 7.14 | +0.05 |
 | `naive_last` | 1.319 | 1.265 | 5.49 | 9.26 | +0.56 |
 
 ![WAPE by model](reports/figures/model_comparison.png)
 
-Two honest notes on the table:
+Three honest notes on the table:
 
 - `gbm_direct` alone scored 0.719 on the holdout while the ensemble scored 0.746, and the
   ensemble was the better of the two on fold1. With 840 cells per fold that gap is inside
   the noise, and I did not re-pick the model after seeing the holdout — that would have
   turned the holdout into a third validation set.
-- The baseline ordering is itself informative: seasonal naive beats a 4-week seasonal mean
-  and a 7-day moving average, so the weekly cycle is the strongest signal in this data and
-  anything that ignores it loses immediately.
+- The baseline ordering is itself informative: a 7-day moving average (0.906) and a 4-week
+  same-weekday mean (0.906) tie, and both beat copying the same weekday from last week
+  (0.951). Daily demand here is lumpy enough that one same-weekday value is a worse guide
+  than a recent average — which is why the learned model leans on both.
+- One bug is worth naming, because it changed the story: the first version of the seasonal
+  baseline averaged in the day it was forecasting. It made that baseline look 8% better
+  than it is (WAPE 0.875 instead of 0.965 on fold1) and made the learned model look weaker
+  than it was. A regression test now pins it.
 
 ![Forecast vs actual on the holdout](reports/figures/forecast_vs_actual.png)
 
@@ -186,6 +191,8 @@ tests/               27 tests
 ```
 
 ## Run it
+
+![Streamlit app](docs/screenshots/streamlit-app.png)
 
 ```bash
 pip install -r requirements.txt
