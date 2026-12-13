@@ -1,0 +1,12 @@
+# private inputs and anything derived from them
+data/private/
+*.xls
+*.xlsx
+raw/
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# local secrets
+.env

@@ -1,0 +1,404 @@
+{
+  "dataset": {
+    "skus": 60,
+    "days": 73,
+    "start": "2026-10-01",
+    "end": "2026-12-12",
+    "total_units": 20672.5,
+    "zero_share": 0.36712328767123287,
+    "friday_mean_units": 2.216666666666667,
+    "other_day_mean_units": 342.325,
+    "train_rows_final": 31500
+  },
+  "folds": [
+    {
+      "name": "fold1",
+      "train_end": "2026-11-14",
+      "test": "2026-11-15..2026-11-28",
+      "horizon": 14
+    },
+    {
+      "name": "fold2",
+      "train_end": "2026-11-28",
+      "test": "2026-11-29..2026-12-12",
+      "horizon": 14
+    }
+  ],
+  "models": {
+    "naive_last": {
+      "pooled": {
+        "cells": 1680,
+        "actual_units": 6994.0,
+        "forecast_units": 10906.0,
+        "mae": 5.492857142857143,
+        "rmse": 9.26430682525039,
+        "wape": 1.3194166428367171,
+        "bias": 0.5593365742064627,
+        "mase_macro": 1.2652015120667146,
+        "mase_skus": 58,
+        "wape_median_sku": 1.0
+      },
+      "folds": [
+        {
+          "cells": 840,
+          "actual_units": 3317.0,
+          "forecast_units": 6328.0,
+          "mae": 5.875,
+          "rmse": 9.207592622654518,
+          "wape": 1.4877901718420259,
+          "bias": 0.9077479650286403,
+          "mase_macro": 1.321995751682571,
+          "mase_skus": 58,
+          "wape_median_sku": 1.0,
+          "skus_zero_actual": 3,
+          "model": "naive_last",
+          "fold": "fold1",
+          "train_end": "2026-11-14",
+          "test_start": "2026-11-15",
+          "test_end": "2026-11-28"
+        },
+        {
+          "cells": 840,
+          "actual_units": 3677.0,
+          "forecast_units": 4578.0,
+          "mae": 5.110714285714286,
+          "rmse": 9.320675941153624,
+          "wape": 1.167527875985858,
+          "bias": 0.2450367147130813,
+          "mase_macro": 1.2084072724508583,
+          "mase_skus": 59,
+          "wape_median_sku": 1.0,
+          "skus_zero_actual": 2,
+          "model": "naive_last",
+          "fold": "fold2",
+          "train_end": "2026-11-28",
+          "test_start": "2026-11-29",
+          "test_end": "2026-12-12"
+        }
+      ]
+    },
+    "ma7": {
+      "pooled": {
+        "cells": 1680,
+        "actual_units": 6994.0,
+        "forecast_units": 7364.0,
+        "mae": 3.772108843537415,
+        "rmse": 6.212821392882942,
+        "wape": 0.9060827648188242,
+        "bias": 0.052902487846725764,
+        "mase_macro": 0.8880218042373812,
+        "mase_skus": 58,
+        "wape_median_sku": 0.8600515201200731
+      },
+      "folds": [
+        {
+          "cells": 840,
+          "actual_units": 3317.0,
+          "forecast_units": 4152.0,
+          "mae": 3.650170068027211,
+          "rmse": 5.898301957885384,
+          "wape": 0.9243722813213318,
+          "bias": 0.25173349412119383,
+          "mase_macro": 0.8144858917785429,
+          "mase_skus": 58,
+          "wape_median_sku": 0.8841849890129432,
+          "skus_zero_actual": 3,
+          "model": "ma7",
+          "fold": "fold1",
+          "train_end": "2026-11-14",
+          "test_start": "2026-11-15",
+          "test_end": "2026-11-28"
+        },
+        {
+          "cells": 840,
+          "actual_units": 3677.0,
+          "forecast_units": 3212.0,
+          "mae": 3.894047619047619,
+          "rmse": 6.512168097748501,
+          "wape": 0.8895838999184118,
+          "bias": -0.12646178950231166,
+          "mase_macro": 0.9615577166962195,
+          "mase_skus": 59,
+          "wape_median_sku": 0.8359180512272031,
+          "skus_zero_actual": 2,
+          "model": "ma7",
+          "fold": "fold2",
+          "train_end": "2026-11-28",
+          "test_start": "2026-11-29",
+          "test_end": "2026-12-12"
+        }
+      ]
+    },
+    "seasonal_naive": {
+      "pooled": {
+        "cells": 1680,
+        "actual_units": 6994.0,
+        "forecast_units": 7181.0,
+        "mae": 3.7017857142857142,
+        "rmse": 6.6399315114081165,
+        "wape": 0.8891907349156419,
+        "bias": 0.026737203317128967,
+        "mase_macro": 0.8855867764462813,
+        "mase_skus": 58,
+        "wape_median_sku": 0.8988496364981934
+      },
+      "folds": [
+        {
+          "cells": 840,
+          "actual_units": 3317.0,
+          "forecast_units": 3787.0,
+          "mae": 3.454761904761905,
+          "rmse": 6.285281370373319,
+          "wape": 0.8748869460355743,
+          "bias": 0.14169430208019296,
+          "mase_macro": 0.7811609789982499,
+          "mase_skus": 58,
+          "wape_median_sku": 0.8973684210526316,
+          "skus_zero_actual": 3,
+          "model": "seasonal_naive",
+          "fold": "fold1",
+          "train_end": "2026-11-14",
+          "test_start": "2026-11-15",
+          "test_end": "2026-11-28"
+        },
+        {
+          "cells": 840,
+          "actual_units": 3677.0,
+          "forecast_units": 3394.0,
+          "mae": 3.948809523809524,
+          "rmse": 6.9765764560863985,
+          "wape": 0.9020940984498232,
+          "bias": -0.07696491705194453,
+          "mase_macro": 0.9900125738943127,
+          "mase_skus": 59,
+          "wape_median_sku": 0.9003308519437552,
+          "skus_zero_actual": 2,
+          "model": "seasonal_naive",
+          "fold": "fold2",
+          "train_end": "2026-11-28",
+          "test_start": "2026-11-29",
+          "test_end": "2026-12-12"
+        }
+      ]
+    },
+    "seasonal_mean4w": {
+      "pooled": {
+        "cells": 1680,
+        "actual_units": 6994.0,
+        "forecast_units": 7985.75,
+        "mae": 3.776140873015873,
+        "rmse": 6.457680778604637,
+        "wape": 0.907051282051282,
+        "bias": 0.1418001143837575,
+        "mase_macro": 0.8616805626998555,
+        "mase_skus": 58,
+        "wape_median_sku": 0.8549078893124223
+      },
+      "folds": [
+        {
+          "cells": 840,
+          "actual_units": 3317.0,
+          "forecast_units": 4227.083333333334,
+          "mae": 3.682043650793651,
+          "rmse": 6.3866975624314835,
+          "wape": 0.9324439754798514,
+          "bias": 0.2743694101095367,
+          "mase_macro": 0.7789708466807899,
+          "mase_skus": 58,
+          "wape_median_sku": 0.8393730702915113,
+          "skus_zero_actual": 3,
+          "model": "seasonal_mean4w",
+          "fold": "fold1",
+          "train_end": "2026-11-14",
+          "test_start": "2026-11-15",
+          "test_end": "2026-11-28"
+        },
+        {
+          "cells": 840,
+          "actual_units": 3677.0,
+          "forecast_units": 3758.6666666666665,
+          "mae": 3.8702380952380953,
+          "rmse": 6.527892180692886,
+          "wape": 0.8841446831656241,
+          "bias": 0.022210135073882694,
+          "mase_macro": 0.9443902787189211,
+          "mase_skus": 59,
+          "wape_median_sku": 0.8704427083333334,
+          "skus_zero_actual": 2,
+          "model": "seasonal_mean4w",
+          "fold": "fold2",
+          "train_end": "2026-11-28",
+          "test_start": "2026-11-29",
+          "test_end": "2026-12-12"
+        }
+      ]
+    },
+    "gbm_direct": {
+      "pooled": {
+        "cells": 1680,
+        "actual_units": 6994.0,
+        "forecast_units": 5765.40835290581,
+        "mae": 3.043363002572427,
+        "rmse": 5.5852440315265355,
+        "wape": 0.731033720949625,
+        "bias": -0.17566366129456537,
+        "mase_macro": 0.7184337074213656,
+        "mase_skus": 58,
+        "wape_median_sku": 0.7633388506511805
+      },
+      "folds": [
+        {
+          "cells": 840,
+          "actual_units": 3317.0,
+          "forecast_units": 3425.86428974187,
+          "mae": 2.9402429355538953,
+          "rmse": 5.514282729318919,
+          "wape": 0.7445897093353248,
+          "bias": 0.03282010543921315,
+          "mase_macro": 0.6599477014810315,
+          "mase_skus": 58,
+          "wape_median_sku": 0.7847683454257548,
+          "skus_zero_actual": 3,
+          "model": "gbm_direct",
+          "fold": "fold1",
+          "train_end": "2026-11-14",
+          "test_start": "2026-11-15",
+          "test_end": "2026-11-28"
+        },
+        {
+          "cells": 840,
+          "actual_units": 3677.0,
+          "forecast_units": 2339.5440631639394,
+          "mae": 3.146483069590959,
+          "rmse": 5.655315001354095,
+          "wape": 0.718804943828231,
+          "bias": -0.3637356368876965,
+          "mase_macro": 0.7769197133616995,
+          "mase_skus": 59,
+          "wape_median_sku": 0.7419093558766062,
+          "skus_zero_actual": 2,
+          "model": "gbm_direct",
+          "fold": "fold2",
+          "train_end": "2026-11-28",
+          "test_start": "2026-11-29",
+          "test_end": "2026-12-12"
+        }
+      ]
+    },
+    "ridge_direct": {
+      "pooled": {
+        "cells": 1680,
+        "actual_units": 6994.0,
+        "forecast_units": 4931.799808578891,
+        "mae": 3.1427226779399646,
+        "rmse": 5.701190308504312,
+        "wape": 0.7549005002772577,
+        "bias": -0.29485275828154256,
+        "mase_macro": 0.7440473389421971,
+        "mase_skus": 58,
+        "wape_median_sku": 0.7443393107539148
+      },
+      "folds": [
+        {
+          "cells": 840,
+          "actual_units": 3317.0,
+          "forecast_units": 3024.725719526102,
+          "mae": 2.8215977005006847,
+          "rmse": 5.033864835807944,
+          "wape": 0.7145438855654431,
+          "bias": -0.08811404295263732,
+          "mase_macro": 0.6455771685297566,
+          "mase_skus": 58,
+          "wape_median_sku": 0.7471392319374144,
+          "skus_zero_actual": 3,
+          "model": "ridge_direct",
+          "fold": "fold1",
+          "train_end": "2026-11-14",
+          "test_start": "2026-11-15",
+          "test_end": "2026-11-28"
+        },
+        {
+          "cells": 840,
+          "actual_units": 3677.0,
+          "forecast_units": 1907.0740890527893,
+          "mae": 3.4638476553792446,
+          "rmse": 6.298201861038058,
+          "wape": 0.7913059642421989,
+          "bias": -0.48135053330084604,
+          "mase_macro": 0.8425175093546375,
+          "mase_skus": 59,
+          "wape_median_sku": 0.7415393895704152,
+          "skus_zero_actual": 2,
+          "model": "ridge_direct",
+          "fold": "fold2",
+          "train_end": "2026-11-28",
+          "test_start": "2026-11-29",
+          "test_end": "2026-12-12"
+        }
+      ]
+    },
+    "ensemble_direct": {
+      "pooled": {
+        "cells": 1680,
+        "actual_units": 6994.0,
+        "forecast_units": 5142.773783649081,
+        "mae": 2.988822523230756,
+        "rmse": 5.431277613196538,
+        "wape": 0.7179327765266901,
+        "bias": -0.2646877632757962,
+        "mase_macro": 0.712883616926753,
+        "mase_skus": 58,
+        "wape_median_sku": 0.7414061825261498
+      },
+      "folds": [
+        {
+          "cells": 840,
+          "actual_units": 3317.0,
+          "forecast_units": 3099.0395641962177,
+          "mae": 2.711215495545618,
+          "rmse": 4.853018989724497,
+          "wape": 0.686590598811673,
+          "bias": -0.06571011028151426,
+          "mase_macro": 0.6232778922658795,
+          "mase_skus": 58,
+          "wape_median_sku": 0.7541285388491645,
+          "skus_zero_actual": 3,
+          "model": "ensemble_direct",
+          "fold": "fold1",
+          "train_end": "2026-11-14",
+          "test_start": "2026-11-15",
+          "test_end": "2026-11-28"
+        },
+        {
+          "cells": 840,
+          "actual_units": 3677.0,
+          "forecast_units": 2043.7342194528637,
+          "mae": 3.2664295509158947,
+          "rmse": 5.9536341597878835,
+          "wape": 0.7462063700759727,
+          "bias": -0.44418432976533484,
+          "mase_macro": 0.8024893415876264,
+          "mase_skus": 59,
+          "wape_median_sku": 0.7286838262031351,
+          "skus_zero_actual": 2,
+          "model": "ensemble_direct",
+          "fold": "fold2",
+          "train_end": "2026-11-28",
+          "test_start": "2026-11-29",
+          "test_end": "2026-12-12"
+        }
+      ]
+    }
+  },
+  "shipped_model": "ensemble_direct",
+  "reorder": {
+    "service_level": 0.95,
+    "skus_reorder": 51,
+    "skus_ok": 9,
+    "business_level_set": 5,
+    "business_level_zero": 55,
+    "lead_time_from_purchases": 58,
+    "lead_time_default": 2,
+    "median_lead_time": 11.0
+  }
+}
