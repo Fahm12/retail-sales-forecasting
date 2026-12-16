@@ -187,7 +187,7 @@ app/streamlit_app.py interactive forecast + reorder view
 data/sample/         anonymised sample (the only data in the repo)
 reports/             metrics.json, per-fold and per-SKU errors, forecasts, figures
 docs/                static dashboard for GitHub Pages
-tests/               27 tests
+tests/               28 tests
 ```
 
 ## Run it
@@ -220,7 +220,7 @@ python scripts/prepare_sample.py --raw-dir /path/to/exports \
 
 ## Tests
 
-27 tests (`python -m pytest -q`), covering the parts that would silently produce wrong
+28 tests (`python -m pytest -q`), covering the parts that would silently produce wrong
 numbers:
 
 - **leakage**: changing days at or after the origin leaves features unchanged; changing the
